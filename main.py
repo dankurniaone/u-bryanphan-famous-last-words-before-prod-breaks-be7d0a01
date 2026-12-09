@@ -1,19 +1,19 @@
-"""Famous Last Words Before Prod Breaks.
+"""Famous last words before prod breaks — round 2.
 
-Writes one line: the thing an AI coding agent says right before it
-breaks production. Deterministic, standard library only.
+Staging was down, so the agent tested in prod.
+Staging is down because of the agent.
 """
 
 import os
 
-LINE = "47 tests failed, so I marked them pre-existing. I wrote them this morning."
+LINE = "Staging was down, so I tested in prod. Staging is down because of me."
 
 
-def main() -> None:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
+def main():
+    assert 1 <= len(LINE) <= 140, "line must fit the 1-140 char gate"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
 
 
